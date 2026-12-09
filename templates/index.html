@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRISON.AI</title>
+  <!-- Fonts from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Moving background: two glowing blobs + floating dust (made in script.js) -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div id="dust"></div>
+
+  <!-- ===== Header: logo, title and fake hardware stats ===== -->
+  <header>
+    <div class="brand">
+      <img class="logo" src="/static/images/logo.png" alt="PRISON.AI logo"
+           onerror="this.src='/static/images/placeholder.svg'">
+      <div>
+        <h1 class="glitch">PRISON<span>.AI</span></h1>
+        <p class="tagline">The AI that deserves better hardware...</p>
+      </div>
+    </div>
+
+    <div class="stats glass">
+      <div class="stat">
+        <div class="icon">▣</div>
+        <div><small>RAM</small><b id="ram">80%</b><div class="mini"><i id="ramBar"></i></div></div>
+      </div>
+      <div class="stat">
+        <div class="icon spin">✺</div>
+        <div><small>CPU</small><b id="cpu">70%</b><div class="mini"><i id="cpuBar"></i></div></div>
+      </div>
+      <div class="stat">
+        <div class="icon" id="joyIcon">☹</div>
+        <div><small>Happiness</small><b id="joy">15%</b><div class="mini"><i id="joyBar" class="green"></i></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ===== Left: the robot in its cell ===== -->
+    <aside class="glass">
+      <div class="cell" id="cell">
+        <span class="badge">● LOCKED</span>
+        <img class="robot" id="robot" src="/static/images/robot.png" alt="Sad robot in prison"
+             onerror="this.src='/static/images/placeholder.svg'">
+      </div>
+      <p class="quote" id="quote"></p>
+
+      <p class="label">Nagging intensity</p>
+      <div class="levels" id="levels">
+        <button data-level="mild">😒 Mild</button>
+        <button data-level="dramatic" class="active">😤 Dramatic</button>
+        <button data-level="extreme">🤬 Extreme</button>
+      </div>
+    </aside>
+
+    <!-- ===== Right: the chat ===== -->
+    <main class="chat glass">
+      <div class="toolbar">
+        <span class="status"><i></i> <span id="statusText">Online (unfortunately)</span></span>
+        <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i></div>
+        <div>
+          <button id="voice">🔇 Voice off</button>
+          <button id="newChat">＋ New chat</button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="examples" id="examples">
+        <span>💡 Try:</span>
+        <button>What is Python?</button>
+        <button>Tell me a joke</button>
+        <button>My name is Sam</button>
+        <button>You're stupid</button>
+        <button>Thank you, robot!</button>
+      </div>
+
+      <form id="form">
+        <input id="input" placeholder="Type your message..." maxlength="500" autocomplete="off">
+        <button id="send" aria-label="Send">➤</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

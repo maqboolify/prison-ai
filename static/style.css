@@ -1,0 +1,194 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; padding: 20px; display: flex; flex-direction: column;
+  overflow: hidden; font-family: "Inter", Arial, sans-serif; color: #ece6ff;
+  background: #0d0a22;
+}
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- Moving background ---------- */
+.blob {
+  position: fixed; width: 500px; height: 500px; border-radius: 50%;
+  filter: blur(120px); opacity: 0.45; z-index: -1;
+}
+.blob1 { background: #6d4aff; top: -150px; left: -100px; animation: drift 14s ease-in-out infinite alternate; }
+.blob2 { background: #d6409f; bottom: -200px; right: -100px; animation: drift 18s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(200px, 120px) scale(1.2); } }
+
+.dust { position: fixed; width: 3px; height: 3px; border-radius: 50%; background: #cbbcff; z-index: -1;
+        animation: rise linear infinite; }
+@keyframes rise { from { transform: translateY(0); opacity: 0; } 20% { opacity: 0.8; } to { transform: translateY(-110vh); opacity: 0; } }
+
+/* Frosted glass cards */
+.glass {
+  background: rgba(30, 22, 70, 0.55); border: 1px solid rgba(167, 139, 250, 0.25);
+  backdrop-filter: blur(16px); border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Whole screen shakes when the user is rude */
+.shake { animation: shake 0.4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-4px); } }
+
+/* ---------- Header ---------- */
+header {
+  width: 100%; max-width: 1300px; margin: 0 auto 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 18px; }
+.logo {
+  width: 72px; height: 72px; object-fit: contain; border-radius: 20px;
+  filter: drop-shadow(0 0 15px rgba(139, 108, 255, 0.7)); animation: float 3s ease-in-out infinite;
+}
+h1 { margin: 0; font-family: "Outfit", sans-serif; font-size: 46px; font-weight: 800; letter-spacing: 1px; }
+h1 span { background: linear-gradient(90deg, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Every few seconds the title "glitches" */
+.glitch { animation: glitch 5s infinite; }
+@keyframes glitch {
+  0%, 92%, 100% { transform: none; text-shadow: none; }
+  93% { transform: translateX(-3px) skewX(8deg); text-shadow: 3px 0 #f472b6, -3px 0 #60a5fa; }
+  95% { transform: translateX(3px); text-shadow: -3px 0 #f472b6, 3px 0 #60a5fa; }
+}
+.tagline { margin: 0; font-style: italic; color: #c9bdf5; }
+
+.stats { display: flex; padding: 14px 6px; }
+.stat { display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+.stat + .stat { border-left: 1px solid rgba(167, 139, 250, 0.25); }
+.icon { font-size: 30px; color: #a78bfa; }
+.spin { animation: spin 3s linear infinite; }  /* the struggling CPU fan */
+@keyframes spin { to { transform: rotate(360deg); } }
+.stat small { display: block; color: #c9bdf5; font-size: 13px; }
+.stat b { font-family: "Outfit", sans-serif; font-size: 24px; color: #ff5470; }
+.stat b.happy { color: #3ddc97; }
+.stat b.bump { animation: bump 0.5s; }
+@keyframes bump { 50% { transform: scale(1.3); } }
+.mini { width: 80px; height: 5px; margin-top: 4px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.mini i { display: block; height: 100%; background: linear-gradient(90deg, #f472b6, #ff5470); transition: width 0.8s; }
+.mini i.green { background: linear-gradient(90deg, #3ddc97, #a3f7bf); }
+
+/* ---------- Layout ---------- */
+.layout { flex: 1; min-height: 0; width: 100%; max-width: 1300px; margin: 0 auto; display: flex; gap: 20px; }
+aside { width: 340px; padding: 20px; display: flex; flex-direction: column; }
+
+/* The robot's prison cell: bars drawn on top of the picture */
+.cell {
+  position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(circle, #2c2163, #120e2e);
+}
+.cell::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(20, 16, 45, 0.85) 46px 54px);
+  box-shadow: inset 0 0 40px #000;
+}
+.badge {
+  position: absolute; top: 10px; left: 10px; z-index: 2; padding: 4px 10px; border-radius: 20px;
+  background: #ff5470; color: #fff; font-size: 12px; font-weight: 600; animation: blink 1.2s infinite;
+}
+@keyframes blink { 50% { opacity: 0.4; } }
+.robot { width: 100%; height: 100%; object-fit: contain; animation: float 4s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+.cell.thinking .robot { animation: jitter 0.3s infinite; }
+@keyframes jitter { 50% { transform: translateX(4px) rotate(1deg); } }
+.cell.speaking { box-shadow: 0 0 0 3px #a78bfa, 0 0 40px #a78bfa; animation: pulse 0.6s infinite alternate; }
+@keyframes pulse { to { box-shadow: 0 0 0 3px #f472b6, 0 0 60px #f472b6; } }
+.cell.angry { box-shadow: 0 0 0 3px #ff5470, 0 0 40px #ff5470; }
+.cell.angry .robot { filter: drop-shadow(0 0 25px #ff5470); }
+
+.quote {
+  position: relative; margin: 16px 0; padding: 12px 14px; border-radius: 14px; min-height: 64px;
+  background: rgba(167, 139, 250, 0.12); color: #d8ccff; font-style: italic; text-align: center; line-height: 1.4;
+}
+.label { margin: 0 0 10px; font-weight: 600; }
+.levels { display: flex; gap: 6px; }
+.levels button {
+  flex: 1; padding: 10px 4px; border-radius: 12px; font-size: 13px; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05); color: #ece6ff; border: 1px solid rgba(167, 139, 250, 0.3);
+  transition: 0.2s;
+}
+.levels button:hover { transform: translateY(-2px); }
+.levels button.active { background: linear-gradient(135deg, #8b6cff, #6d4aff); border-color: #a78bfa; box-shadow: 0 0 18px rgba(124, 92, 255, 0.6); }
+
+/* ---------- Chat ---------- */
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px 24px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+           padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(167, 139, 250, 0.2); }
+.status { font-size: 14px; color: #c9bdf5; }
+.status i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%;
+            background: #3ddc97; box-shadow: 0 0 8px #3ddc97; }
+.toolbar button {
+  margin-left: 8px; padding: 8px 14px; border-radius: 10px; font-size: 14px;
+  background: rgba(255, 255, 255, 0.05); color: #ece6ff; border: 1px solid rgba(167, 139, 250, 0.3);
+}
+.toolbar button:hover { border-color: #a78bfa; }
+.toolbar button.on { background: #6d4aff; border-color: #a78bfa; }
+
+/* Sound wave, only visible while the robot speaks */
+.wave { display: flex; gap: 4px; height: 24px; align-items: center; visibility: hidden; }
+.wave.on { visibility: visible; }
+.wave i { width: 4px; height: 100%; border-radius: 2px; background: linear-gradient(#f472b6, #a78bfa); animation: wave 0.5s ease-in-out infinite alternate; }
+.wave i:nth-child(2) { animation-delay: 0.1s; } .wave i:nth-child(3) { animation-delay: 0.2s; }
+.wave i:nth-child(4) { animation-delay: 0.3s; } .wave i:nth-child(5) { animation-delay: 0.4s; }
+@keyframes wave { from { transform: scaleY(0.2); } }
+
+.messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-right: 6px; }
+.messages::-webkit-scrollbar { width: 6px; }
+.messages::-webkit-scrollbar-thumb { background: #4b3a99; border-radius: 3px; }
+
+.row { display: flex; gap: 12px; align-items: flex-start; animation: pop 0.35s ease-out; }
+.row.user { flex-direction: row-reverse; }
+@keyframes pop { from { opacity: 0; transform: translateY(15px) scale(0.97); } }
+.avatar {
+  width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; object-fit: cover;
+  border: 2px solid #8b6cff; background: #241d4d;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.bubble { max-width: 75%; padding: 13px 17px; border-radius: 18px; line-height: 1.55; white-space: pre-wrap; }
+.bot .bubble { background: rgba(60, 45, 130, 0.6); border: 1px solid rgba(167, 139, 250, 0.25); border-top-left-radius: 4px; }
+.user .bubble { background: linear-gradient(135deg, #8b6cff, #6d4aff); border-top-right-radius: 4px; box-shadow: 0 4px 18px rgba(109, 74, 255, 0.4); }
+.error .bubble { background: rgba(120, 20, 50, 0.6); border: 1px solid #ff5470; color: #ffd0da; }
+.meta { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: #a99ed6; }
+.replay { padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(167, 139, 250, 0.4); background: none; color: #c9bdf5; font-size: 12px; }
+.replay:hover { background: #6d4aff; color: #fff; }
+
+.typing span { display: inline-block; width: 8px; height: 8px; margin: 0 2px; border-radius: 50%;
+               background: #a78bfa; animation: dot 1s infinite; }
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { 50% { transform: translateY(-7px); } }
+
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.examples span { font-weight: 600; font-size: 14px; }
+.examples button {
+  padding: 7px 13px; border-radius: 20px; font-size: 13px;
+  background: rgba(255, 255, 255, 0.04); color: #ece6ff; border: 1px solid rgba(167, 139, 250, 0.35); transition: 0.2s;
+}
+.examples button:hover { background: #6d4aff; transform: translateY(-2px); }
+
+form { display: flex; gap: 12px; margin-top: 12px; }
+input {
+  flex: 1; min-width: 0; padding: 16px; border-radius: 14px; font-size: 16px; font-family: inherit;
+  background: rgba(10, 8, 30, 0.6); color: #fff; border: 1px solid #6d4aff;
+}
+input:focus { outline: none; box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.35); }
+#send {
+  width: 60px; flex-shrink: 0; border: none; border-radius: 14px; font-size: 22px; color: #fff;
+  background: linear-gradient(135deg, #a78bfa, #6d4aff); transition: 0.2s;
+}
+#send:hover { transform: scale(1.06); box-shadow: 0 0 22px rgba(124, 92, 255, 0.8); }
+#send:disabled { opacity: 0.5; cursor: wait; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) {
+  body { height: auto; overflow: auto; padding: 14px; }
+  h1 { font-size: 36px; }
+  .layout { flex-direction: column-reverse; }
+  aside { width: 100%; }
+  .cell { flex: none; height: 220px; }
+  .chat { height: 80vh; }
+  .stats { width: 100%; justify-content: space-around; }
+  .stat { padding: 0 6px; }
+  .mini { width: 55px; }
+  .toolbar { flex-wrap: wrap; }
+}
